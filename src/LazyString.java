@@ -10,10 +10,13 @@ class LazyString {
         this.start = start;
         this.end = end;
 
-        // Вычисляем хеш как сумму кодов символов подстроки
+        // Вычисляем хеш по классическому алгоритму для строки
         this.hash = 0;
+        int P = 53;
+        int mult = 1;
         for (int i = start; i < end; i++) {
-            this.hash += source.charAt(i);
+            this.hash += mult * source.charAt(i);
+            mult *= P;
         }
     }
 
